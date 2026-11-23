@@ -173,6 +173,8 @@ All timings are *indicative* (the repository's timing standard, "rigor follows u
 
 ## How to reproduce
 
+**Before running the Rust harness:** it locks `url` 2.5.8, which is vulnerable (RUSTSEC-2026-0592, fixed in 2.5.9), through the pinned crucible-vault `49a46372` `cv-text` (`url = "=2.5.8"`). It is kept as a reference for this study, not as a maintained build. Before running it, move that `cv-text` pin and both `rust/hegel/Cargo.lock` and `rust/proptest/Cargo.lock` to a patched `url` (>= 2.5.9).
+
 Run from the repository root. The two Rust targets are gitignored clones of the public `crucible-vault` and `crucible-dev-env` repositories under the scratch directory named in `rust/drive.mjs --help`, with `crucible-vault` checked out at `49a46372` and `crucible-dev-env` at `d02df23`; the harness packages reach them by relative path. The TypeScript target is `scripts/lib/measure-stats.mjs` at commit `0384852`, copied into the scratch directory named in `ts/driver.mjs --help` by `ts/driver.mjs setup`.
 
 ```bash
