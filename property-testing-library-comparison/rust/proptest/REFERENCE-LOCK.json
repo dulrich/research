@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "lockfile": "Cargo.lock",
+      "lockSha256": "5c73c9a50a6b61f05fc08bba685dd7ca9f352288a937b85ddbdc656a7b41e5e0",
+      "advisories": [
+        {
+          "package": "url",
+          "id": "RUSTSEC-2026-0592",
+          "reason": "Frozen study input: the harness locks url 2.5.8 through the pinned crucible-vault 49a46372 cv-text (url = \"=2.5.8\"). Kept as a reference for this study, not a maintained build. Before running, follow property-testing-library-comparison/README.md \"How to reproduce\" (move the pin and this lockfile to url >= 2.5.9)."
+        }
+      ]
+    }
+  ]
+}
