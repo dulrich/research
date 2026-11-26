@@ -13,7 +13,11 @@ Each folder holds one investigation with its working notes and final report.
 - [Live-host measurement](methods/live-host.md): the procedure for measuring on a live workstation, with which classes are acceptable, the runtime controls and how to label the result.
 
 <!-- research-index:start -->
-## 14 research projects
+## 15 research projects
+
+### [Lock-poisoning fleet study: one latent test-static site, no live defect, at the pins](lock-poisoning-fleet/) (2026-11-26)
+
+Armin Ronacher's post [Abolish Lock Poisoning](https://lucumr.pocoo.org/2026/11/25/poisoning/) names five defect shapes around Rust's poisoning locks. Across seven public Rust repos at pinned commits, no shape occurs in an outage- or deadlock-causing form. The only actionable…
 
 ### [Where machine-checked contracts would pay off across the fleet's repos, and a Verus and Kani pilot on the login greeter](contract-verification-fleet-guide/) (2026-11-18)
 
