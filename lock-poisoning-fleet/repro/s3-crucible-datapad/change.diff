@@ -1,0 +1,24 @@
+diff --git a/crates/feed/tests/e2e.rs b/crates/feed/tests/e2e.rs
+index 809c1f6..6b574b0 100644
+--- a/crates/feed/tests/e2e.rs
++++ b/crates/feed/tests/e2e.rs
+@@ -593,7 +593,7 @@ fn mark_read_write_round_trip_and_error_mapping() {
+     assert_eq!(
+         *WRITES.lock().unwrap(),
+         [
+-            json!({"path": "inbox/one.md", "key": "read", "value": true}),
++            json!({"path": "inbox/one.md", "key": "read", "value": false}),
+             json!({"path": "inbox/one.md", "key": "read", "value": false}),
+         ]
+     );
+@@ -867,3 +867,10 @@ fn reading_index_bytes_are_pinned() {
+         });
+     assert_eq!((b.index_json.len(), fnv), (1081, 0x7fc9_a532_3511_36d4));
+ }
++
++// Reproducer (injected): a second test sharing the static. Sorts after
++// mark_read_write_round_trip_and_error_mapping, so with one test thread it runs second.
++#[test]
++fn mark_read_z_second_user_of_writes() {
++    WRITES.lock().unwrap().clear();
++}

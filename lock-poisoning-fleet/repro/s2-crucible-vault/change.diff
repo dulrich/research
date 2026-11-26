@@ -1,0 +1,42 @@
+diff --git a/crates/cv-testkit/src/http.rs b/crates/cv-testkit/src/http.rs
+index e06a2433..9fb56059 100644
+--- a/crates/cv-testkit/src/http.rs
++++ b/crates/cv-testkit/src/http.rs
+@@ -275,7 +275,14 @@ fn serve_conn(
+     let Some(req) = read_request(&mut sock) else {
+         return;
+     };
+-    requests.lock().expect("requests lock").push(req.clone());
++    {
++        let mut g = requests.lock().expect("requests lock");
++        // Reproducer (injected): S2, a panic while the guard is held.
++        if req.target == "/__inject_panic" {
++            panic!("injected panic while holding requests lock");
++        }
++        g.push(req.clone());
++    }
+     let reply = handler(&req);
+     if reply.hang {
+         for _ in 0..3000 {
+@@ -338,4 +345,21 @@ mod tests {
+         assert_eq!(reqs[0].body_str(), "hi");
+         assert_eq!(reqs[0].header("host"), Some("x"));
+     }
++
++    // Reproducer (injected): S2, one panic in a connection thread poisons the mock for good.
++    #[test]
++    fn one_panic_poisons_every_later_request() {
++        let m = MockHttp::fixed(Reply::new(200, "ok"));
++        assert!(get(&m.url(), "/a", "").starts_with("HTTP/1.1 200"));
++        let boom = get(&m.url(), "/__inject_panic", "");
++        println!("panicking request: reply bytes={}", boom.len());
++        for i in 1..=3 {
++            let r = get(&m.url(), "/a", "");
++            println!("later request {i}: reply bytes={} (server still accepts)", r.len());
++            assert!(r.is_empty());
++        }
++        let hits = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| m.hits()));
++        println!("test-thread m.hits(): {}", if hits.is_err() { "panicked (PoisonError)" } else { "ok" });
++        assert!(hits.is_err());
++    }
+ }
