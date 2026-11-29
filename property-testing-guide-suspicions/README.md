@@ -83,7 +83,7 @@ Pinned commits: crucible-dev-env `26f69da8`, crucible-tui `65366f95`, research `
 
 ## Setup
 
-Everything that produces a verdict runs in a Docker Compose image, as the host user. The image is built from `Dockerfile`: `oven/bun:1.4.4` (the bun binary is copied out) on `rust:1.99.1-trixie`, plus the system packages of the compositor's own CI list: `pkg-config`, `libwayland-dev`, `libwayland-bin`, `wayland-protocols`, `libinput-dev`, `libgbm-dev`, `libdrm-dev`, `libseat-dev`, `libxkbcommon-dev`, `libudev-dev`, `libpixman-1-dev`, `libegl1-mesa-dev`, `libgles2-mesa-dev`, `libdisplay-info-dev`, `libffi-dev` and `patch`. Toolchain versions inside the image: rustc 1.99.1, gcc 14.2.0, perl 5.40.1, bun 1.4.4, GNU patch 2.8, git 2.47.3.
+Everything that produces a verdict runs in a Docker Compose image, as the host user. The image is built from `Dockerfile`: `oven/bun:1.4.5` pinned by image-index digest (the bun binary is copied out; the recorded results were produced on the earlier `oven/bun:1.4.4` build) on `rust:1.99.1-trixie`, plus the system packages of the compositor's own CI list: `pkg-config`, `libwayland-dev`, `libwayland-bin`, `wayland-protocols`, `libinput-dev`, `libgbm-dev`, `libdrm-dev`, `libseat-dev`, `libxkbcommon-dev`, `libudev-dev`, `libpixman-1-dev`, `libegl1-mesa-dev`, `libgles2-mesa-dev`, `libdisplay-info-dev`, `libffi-dev` and `patch`. Toolchain versions inside the image: rustc 1.99.1, gcc 14.2.0, perl 5.40.1, bun 1.4.5 (1.4.4 for the recorded results), GNU patch 2.8, git 2.47.3.
 
 Host needs: bun (the driver; 1.4.4 used), git, and Docker with Compose. Network is needed only at image build (base images and apt) and at the first cargo fetch of the compositor's crates; the checks themselves use no network.
 
